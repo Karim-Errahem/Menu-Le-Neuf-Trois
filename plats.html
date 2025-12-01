@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Neuf Trois - Plats Chauds</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@900&family=Playfair+Display:wght@700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      background: #000000;
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .back-btn {
+      position: fixed;
+      top: clamp(15px, 3vw, 30px);
+      left: clamp(15px, 3vw, 30px);
+      background: #000;
+      color: #ffd700;
+      padding: clamp(10px, 2vw, 14px) clamp(20px, 4vw, 32px);
+      border: clamp(2px, 0.5vw, 3px) solid #ffd700;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      text-decoration: none;
+      z-index: 9999;
+      transition: all 0.4s;
+    }
+    .back-btn:hover {
+      background: #ffd700;
+      color: #000;
+      transform: translateX(-10px);
+    }
+
+    header {
+      text-align: center;
+      padding: clamp(50px, 10vw, 90px) clamp(15px, 3vw, 20px) clamp(60px, 12vw, 110px);
+      background: #000;
+    }
+
+    .logo-container {
+      margin-bottom: clamp(25px, 5vw, 40px);
+    }
+    .logo-container img {
+      width: clamp(180px, 35vw, 340px);
+      height: clamp(180px, 35vw, 340px);
+      border-radius: 50%;
+      object-fit: cover;
+      border: clamp(8px, 2vw, 14px) solid #ffd700;
+    }
+
+    .main-title {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(3.5rem, 12vw, 10.5rem);
+      color: #ffd700;
+      letter-spacing: clamp(5px, 2vw, 18px);
+      font-weight: 900;
+      margin-top: 10px;
+      line-height: 1.1;
+    }
+
+    .menu-container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 50px);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 450px), 1fr));
+      gap: clamp(30px, 5vw, 50px);
+    }
+
+    .card {
+      background: #111111;
+      border-radius: clamp(20px, 4vw, 34px);
+      overflow: hidden;
+      border: clamp(3px, 0.6vw, 4px) solid #333;
+      transition: all 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(20px, 4vw, 32px);
+    }
+
+    .card:hover {
+      transform: translateY(-25px);
+      border-color: #ffd700;
+      background: #1a1a1a;
+    }
+
+    .card.highlight {
+      border: clamp(4px, 0.8vw, 6px) solid #ffd700 !important;
+      background: linear-gradient(135deg, #1a1100, #110b00);
+    }
+
+    .pizza-img {
+      width: 100%;
+      max-width: 270px;
+      height: clamp(200px, 40vw, 270px);
+      border-radius: 50%;
+      object-fit: cover;
+      border: clamp(6px, 1.5vw, 10px) solid #ffd700;
+      margin: 0 auto clamp(20px, 3vw, 0);
+      flex-shrink: 0;
+    }
+
+    .info {
+      padding-left: 0;
+      text-align: center;
+      flex: 1;
+    }
+
+    .info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      color: #ffd700;
+      margin-bottom: clamp(15px, 3vw, 22px);
+    }
+
+    .sizes {
+      display: flex;
+      gap: clamp(25px, 5vw, 45px);
+      font-size: clamp(1.4rem, 3vw, 2.1rem);
+      font-weight: bold;
+      margin: clamp(18px, 3vw, 28px) 0;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .sizes span {
+      color: #ffaa00;
+      font-weight: 900;
+    }
+
+    .description {
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      color: #cccccc;
+      line-height: 1.7;
+    }
+
+    footer {
+      margin-top: clamp(100px, 15vw, 200px);
+      background: linear-gradient(to bottom, #0d0d0d, #000000);
+      padding: clamp(50px, 10vw, 100px) clamp(20px, 4vw, 40px) clamp(40px, 8vw, 80px);
+      text-align: center;
+      border-top: clamp(6px, 1.2vw, 10px) double #ffd700;
+    }
+
+    .footer-main {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-title {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      color: #ffd700;
+      letter-spacing: clamp(4px, 1vw, 8px);
+      margin-bottom: clamp(20px, 4vw, 30px);
+    }
+
+    .footer-subtitle {
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      color: #cccccc;
+      margin-bottom: clamp(40px, 7vw, 60px);
+      font-weight: 300;
+      letter-spacing: clamp(1px, 0.3vw, 2px);
+      line-height: 1.5;
+    }
+
+    .contact-info {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(15px, 3vw, 30px);
+      margin: clamp(30px, 6vw, 50px) 0;
+      flex-wrap: wrap;
+    }
+
+    .phone-number {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      color: #ffd700;
+      letter-spacing: clamp(1px, 0.5vw, 3px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .phone-number svg {
+      width: clamp(40px, 8vw, 60px);
+      height: clamp(40px, 8vw, 60px);
+      stroke: #ffd700;
+      stroke-width: 3;
+    }
+
+    .footer-divider {
+      width: min(90%, 60%);
+      height: 3px;
+      background: linear-gradient(to right, transparent, #ffd700, transparent);
+      margin: clamp(40px, 8vw, 70px) auto;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: clamp(30px, 8vw, 80px);
+      margin: clamp(30px, 6vw, 50px) 0;
+      flex-wrap: wrap;
+    }
+
+    .social-links a img {
+      width: clamp(60px, 10vw, 80px);
+      height: clamp(60px, 10vw, 80px);
+      border-radius: 50%;
+      padding: clamp(12px, 2vw, 18px);
+      background: #1a1a1a;
+      border: clamp(3px, 0.6vw, 4px) solid #ffd700;
+      transition: 0.4s;
+    }
+
+    .social-links a:hover img {
+      background: #ffd700;
+      transform: scale(1.2);
+    }
+
+    .copyright {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: #666;
+      letter-spacing: clamp(1px, 0.3vw, 2px);
+      margin-top: clamp(50px, 10vw, 80px);
+      font-weight: 300;
+    }
+
+    /* Desktop - cards horizontales */
+    @media (min-width: 768px) {
+      .card {
+        flex-direction: row;
+        align-items: center;
+      }
+      .pizza-img {
+        margin: 0;
+      }
+      .info {
+        padding-left: clamp(30px, 5vw, 45px);
+        text-align: left;
+      }
+      .sizes {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" class="back-btn">RETOUR</a>
+
+  <header>
+    <div class="logo-container">
+      <img src="image/logoo.png" alt="Le Neuf Trois">
+    </div>
+    <h1 class="main-title">LE NEUF TROIS</h1>
+  </header>
+
+  <div class="menu-container">
+
+    <div class="card highlight">
+      <img src="image/plats scalope.jpg" alt="Plat Escalope" class="pizza-img">
+      <div class="info">
+        <h3>ESCALOPE</h3>
+        <div class="sizes">
+          <div>PRIX <span>12 DT</span></div>
+        </div>
+        <p class="description">Escalope panée maison, frites, salade tunisienne, sauce algérienne ou blanche</p>
+      </div>
+    </div>
+
+    <div class="card highlight">
+      <img src="image/plats chawarma.jpg" alt="Plat Chawarma" class="pizza-img">
+      <div class="info">
+        <h3>CHAWARMA</h3>
+        <div class="sizes">
+          <div>PRIX <span>12 DT</span></div>
+        </div>
+        <p class="description">Viande marinée fondante, frites, salade, sauce blanche ou harissa</p>
+      </div>
+    </div>
+
+    <div class="card highlight">
+      <img src="image/plats roti.jpg" alt="Rôti Complet" class="pizza-img">
+      <div class="info">
+        <h3>RÔTI COMPLET</h3>
+        <div class="sizes">
+          <div>PRIX <span>20 DT</span></div>
+        </div>
+        <p class="description">Poulet rôti entier mariné aux épices, frites, salade, sauces au choix</p>
+      </div>
+    </div>
+
+    <div class="card highlight">
+      <img src="image/plats poisson.jpg" alt="Plat Poisson" class="pizza-img">
+      <div class="info">
+        <h3>POISSON</h3>
+        <div class="sizes">
+          <div>PRIX <span>13 DT</span></div>
+        </div>
+        <p class="description">Filet de poisson pané ou grillé, frites, salade mechouia, sauce tartare</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer luxueux identique -->
+  <footer>
+    <div class="footer-main">
+      <h2 class="footer-title">LE NEUF TROIS</h2>
+      <p class="footer-subtitle">Plats chauds tunisiens & orientaux • Livraison rapide dans tout le 93</p>
+
+      <div class="phone-number">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        93 016 099 • 26 399 255
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="social-links">
+        <a href="https://wa.me/21693016099" target="_blank"><img src="image/logo.png" alt="WhatsApp"></a>
+        <a href="https://www.tiktok.com/@leneuftrois____" target="_blank"><img src="image/social-media_15713399.png" alt="TikTok"></a>
+        <a href="https://www.facebook.com/share/1GpMBPKE98/" target="_blank"><img src="image/social_12942327.png" alt="Facebook"></a>
+        <a href="https://www.instagram.com/pizza_93__________/" target="_blank"><img src="image/instagram-logo_4096260.png" alt="Instagram"></a>
+      </div>
+
+      <div class="copyright">
+        © 2025 LE NEUF TROIS — TOUS DROITS RÉSERVÉS
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
